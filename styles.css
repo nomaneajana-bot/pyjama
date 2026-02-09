@@ -734,8 +734,8 @@ a {
   }
 
   .benefits-how-titles {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: row;
     gap: 24px;
     margin-top: 32px;
     margin-bottom: 14px;
@@ -743,16 +743,16 @@ a {
   }
 
   .benefits-how-titles .section__title {
-    grid-column: auto;
+    flex: 1;
+    min-width: 0;
   }
 
-  .benefits-how-titles .section__title:first-child {
-    text-align: left;
+  .benefits-how-titles .section__title {
+    text-align: center;
   }
 
   .benefits-how-titles .section__title:last-child {
     margin-top: 0;
-    text-align: right;
   }
 
   .benefits-how-row {
@@ -1454,18 +1454,19 @@ a {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #25d366;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+  border: 3px solid rgba(255, 255, 255, 0.9);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .whatsapp-float:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5);
+  transform: scale(1.08);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
 }
 
 .sticky {
@@ -1529,8 +1530,9 @@ a {
   .whatsapp-float {
     bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     inset-inline-end: 12px;
-    width: 52px;
-    height: 52px;
+    width: 54px;
+    height: 54px;
+    border-width: 2px;
   }
 
   .section {

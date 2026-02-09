@@ -150,10 +150,10 @@ window.LANDING_CONFIG = {
   order: {
     ctaLabel: "Je commande",
     contact: {
-      whatsappNumber: "212600000000",
+      whatsappNumber: "212698738346",
       whatsappLabel: "Commander sur WhatsApp",
-      phone: "0600000000",
-      displayPhone: "06 00 00 00 00",
+      phone: "0698738346",
+      displayPhone: "+212 6 98 73 83 46",
     },
     options: {
       colors: [
