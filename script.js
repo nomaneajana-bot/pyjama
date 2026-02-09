@@ -154,11 +154,6 @@
     img.alt = config?.product?.name ?? "Image produit";
     applyProductImageSize(img);
 
-    const ctaPrimary = $("#ctaPrimary");
-    if (ctaPrimary) {
-      ctaPrimary.textContent = t("ctaLabel", config?.order?.ctaLabel ?? "Je commande");
-    }
-
     const waBtn = $("#ctaWhatsApp");
     if (waBtn) {
       waBtn.textContent = config?.order?.contact?.whatsappLabel ?? "Commander par WhatsApp";
@@ -637,7 +632,6 @@
     );
     if (orderEl) observer.observe(orderEl);
 
-    $("#ctaPrimary")?.addEventListener("click", () => trackEvent("cta_primary_click"));
     $("#stickyCta")?.addEventListener("click", () => trackEvent("cta_sticky_click"));
 
     const waBtn = $("#ctaWhatsApp");
@@ -812,8 +806,6 @@
       brandEl.appendChild(document.createTextNode(" • "));
       brandEl.appendChild(link);
     }
-    $("#footerNote").textContent = config?.sections?.footerNote ?? "";
-
     const legal = $("#legal");
     const year = config?.legal?.year ?? new Date().getFullYear();
     const store = config?.brand?.storeName ?? "";

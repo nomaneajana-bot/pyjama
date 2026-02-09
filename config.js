@@ -158,7 +158,7 @@ window.LANDING_CONFIG = {
     options: {
       colors: [
         { label: "Noir", image: "assets/pants-noir.png" },
-        { label: "Bleu marine", image: "assets/pants-marine.png" },
+        { label: "Blue", image: "assets/pants-marine.png" },
         { label: "Vert", image: "assets/pants-vert.png" },
         { label: "Rose", image: "assets/pants-rose.png" },
         { label: "Marron", image: "assets/pants-marron.png" },
