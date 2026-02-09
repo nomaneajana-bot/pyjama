@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f4ef" />
+    <meta name="description" content="Landing Page" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Landing Page" />
+    <meta property="og:description" content="Landing Page" />
+    <meta property="og:image" content="assets/pants-noir.png" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Landing Page</title>
+  </head>
+  <body>
+    <a class="skip" href="#order">Aller au formulaire</a>
+
+    <header class="topbar" id="topbar">
+      <div class="container">
+        <div class="topbar__items" id="trustItems" aria-label="Barre de confiance"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__media">
+            <div class="product-card">
+              <img
+                class="product-card__img"
+                id="heroImage"
+                src="assets/pants-noir.png"
+                alt=""
+                width="1024"
+                height="1536"
+                loading="eager"
+                decoding="async"
+              />
+              <div class="product-card__color">
+                <span class="hero__option-label">Couleur</span>
+                <div class="hero__swatches" id="heroColorSwatches" aria-label="Choisir la couleur"></div>
+              </div>
+              <div class="product-card__size" id="heroSizeOption">
+                <span class="hero__option-label">Taille</span>
+                <div class="hero__sizes" id="heroSizePills" aria-label="Choisir la taille"></div>
+              </div>
+
+              <div class="hero__media-extra">
+                <div class="kicker" id="kicker"></div>
+                <p class="hero__subtitle" id="subheadline"></p>
+                <ul class="hero__bullets" id="heroBullets" aria-label="Points clés"></ul>
+                <div class="hero__cta">
+                  <a class="btn btn--primary" href="#order" id="ctaPrimary"></a>
+                  <button class="btn btn--whatsapp" type="button" id="ctaWhatsApp"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__copy">
+            <div class="hero__card">
+            <div class="hero__order" id="order">
+              <div class="hero__price">
+                <div class="price">
+                  <span class="price__prefix" id="pricePrefix"></span>
+                  <span class="price__now" id="priceNow"></span>
+                  <span class="price__was" id="priceWas"></span>
+                </div>
+                <div class="price__note" id="priceNote"></div>
+                <div class="price__delivery" id="priceDelivery"></div>
+                <div class="countdown" aria-label="Compte à rebours">
+                  <span class="countdown__label" id="countdownLabel"></span>
+                  <span class="countdown__time" id="countdownTime"></span>
+                </div>
+              </div>
+              <p class="order__intro muted" id="orderFormIntro"></p>
+              <div class="packs" id="packs"></div>
+              <form class="form" id="orderForm" novalidate>
+                <div class="form__row">
+                  <label class="field field--with-icon" data-icon="person">
+                    <span class="field__label" data-i18n="fieldName">Nom complet</span>
+                    <div class="field__input-row">
+                      <span class="field__icon-wrap"></span>
+                      <input class="field__input" name="name" autocomplete="name" inputmode="text" required placeholder="Ex: Sara El Alami" />
+                    </div>
+                  </label>
+                  <label class="field field--with-icon" data-icon="phone">
+                    <span class="field__label" data-i18n="fieldPhone">Téléphone</span>
+                    <div class="field__input-row">
+                      <span class="field__icon-wrap"></span>
+                      <input class="field__input" name="phone" autocomplete="tel" inputmode="tel" required placeholder="Ex: 06xxxxxxxx" />
+                    </div>
+                  </label>
+                </div>
+                <div class="form__row" id="variantRow">
+                  <label class="field" id="colorField">
+                    <span class="field__label" data-i18n="fieldColor">Couleur</span>
+                    <select class="field__input" name="color"></select>
+                  </label>
+                  <label class="field" id="sizeField">
+                    <span class="field__label" data-i18n="fieldSize">Taille</span>
+                    <select class="field__input" name="size"></select>
+                  </label>
+                </div>
+                <label class="field field--with-icon" data-icon="location">
+                  <span class="field__label" data-i18n="fieldCity">Ville</span>
+                  <div class="field__input-row">
+                    <span class="field__icon-wrap"></span>
+                    <input class="field__input" name="city" autocomplete="address-level2" inputmode="text" required placeholder="Ex: Casablanca" />
+                  </div>
+                </label>
+                <label class="field field--with-icon" data-icon="location">
+                  <span class="field__label" data-i18n="fieldAddress">Adresse</span>
+                  <div class="field__input-row">
+                    <span class="field__icon-wrap"></span>
+                    <textarea class="field__input field__input--area" name="address" autocomplete="street-address" required placeholder="Quartier, rue, immeuble…" rows="3"></textarea>
+                  </div>
+                </label>
+                <div class="form__fineprint" id="fineprint"></div>
+                <div class="form__actions">
+                  <button class="btn btn--primary btn--block" type="submit" id="submitBtn" data-i18n="submitBtn">Valider ma commande</button>
+                  <button class="btn btn--ghost btn--block" type="button" id="callBtn">Être rappelé(e)</button>
+                </div>
+                <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
+              </form>
+              <div class="summary hero__summary">
+                <div class="summary__top">
+                  <img class="summary__img" id="summaryImage" src="assets/pants-noir.png" alt="" width="1024" height="1536" loading="lazy" decoding="async" />
+                  <div>
+                    <div class="summary__name" id="summaryName"></div>
+                    <div class="summary__meta" id="summaryMeta"></div>
+                  </div>
+                </div>
+                <div class="summary__line"><span data-i18n="packLabel">Pack</span><span id="summaryPack"></span></div>
+                <div class="summary__line" id="summaryColorLine"><span data-i18n="fieldColor">Couleur</span><span id="summaryColor"></span></div>
+                <div class="summary__line" id="summarySizeLine"><span data-i18n="fieldSize">Taille</span><span id="summarySize"></span></div>
+                <div class="summary__line"><span data-i18n="fieldPrice">Prix</span><span id="summaryPrice"></span></div>
+                <div class="summary__line summary__line--total"><span data-i18n="total">Total</span><span id="summaryTotal"></span></div>
+                <div class="summary__badges" id="summaryBadges"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--details" id="productDetails" style="display: none;">
+        <div class="container">
+          <div class="details" id="productDetailsBlock"></div>
+        </div>
+      </section>
+
+      <div class="sections-puzzle container">
+        <section class="section section--benefits puzzle-col puzzle-col--left">
+          <h2 class="section__title" id="benefitsTitle"></h2>
+          <div class="grid grid--benefits" id="benefitsGrid"></div>
+        </section>
+
+        <section class="section section--how puzzle-col puzzle-col--right">
+          <h2 class="section__title" id="howTitle"></h2>
+          <ol class="steps" id="howSteps"></ol>
+        </section>
+
+        <section class="section section--alt section--guarantee puzzle-col puzzle-col--left">
+          <div class="guarantee">
+            <div class="guarantee__badge" aria-hidden="true">
+              <span>100%</span>
+              <small>Garantie</small>
+            </div>
+            <div class="guarantee__copy">
+              <h2 class="section__title" id="guaranteeTitle"></h2>
+              <p class="muted" id="guaranteeText"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--testimonials puzzle-col puzzle-col--right">
+          <h2 class="section__title" id="testimonialsTitle"></h2>
+          <div class="grid grid--testimonials" id="testimonialsGrid"></div>
+        </section>
+
+        <section class="section section--alt section--faq puzzle-col puzzle-col--left">
+          <h2 class="section__title" id="faqTitle"></h2>
+          <div class="faq" id="faq"></div>
+        </section>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <div class="footer__brand" id="footerBrand"></div>
+          <p class="muted" id="footerNote"></p>
+        </div>
+        <div class="footer__links">
+          <a href="#order">Commande</a>
+          <a href="#topbar">Haut de page</a>
+          <button type="button" class="linklike" id="openPolicy">Politique de confidentialité</button>
+        </div>
+      </div>
+      <div class="container footer__legal" id="legal"></div>
+    </footer>
+
+    <a class="whatsapp-float" href="#" id="whatsappFloat" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
+
+    <div class="sticky" id="stickyBar" aria-label="Barre sticky">
+      <div class="sticky__inner">
+        <div class="sticky__price">
+          <span class="sticky__name" id="stickyName"></span>
+          <span class="sticky__pack" id="stickyPack"></span>
+          <span class="sticky__amount" id="stickyAmount"></span>
+        </div>
+        <a class="btn btn--primary" href="#order" id="stickyCta"></a>
+      </div>
+    </div>
+
+    <dialog class="modal" id="policyModal" aria-label="Politique de confidentialité">
+      <div class="modal__card">
+        <div class="modal__head">
+          <h3>Politique de confidentialité</h3>
+          <button class="icon-btn" type="button" id="closePolicy" aria-label="Fermer">
+            ✕
+          </button>
+        </div>
+        <div class="modal__body" id="policyBody"></div>
+      </div>
+    </dialog>
+
+    <script src="config.js"></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

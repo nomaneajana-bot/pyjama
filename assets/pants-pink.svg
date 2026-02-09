@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0b0b12" />
+      <stop offset="1" stop-color="#101022" />
+    </linearGradient>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6c453" />
+      <stop offset="1" stop-color="#ff7a18" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="48" fill="url(#bg)" />
+  <rect
+    x="130"
+    y="160"
+    width="940"
+    height="480"
+    rx="36"
+    fill="rgba(255,255,255,0.06)"
+    stroke="rgba(255,255,255,0.12)"
+  />
+  <rect x="220" y="240" width="760" height="320" rx="28" fill="#e77c8b" stroke="rgba(246,196,83,0.18)" />
+  <text
+    x="600"
+    y="375"
+    text-anchor="middle"
+    font-size="52"
+    fill="url(#g)"
+    font-family="Arial, Tahoma, sans-serif"
+    font-weight="800"
+  >
+    سروال بالازو
+  </text>
+  <text
+    x="600"
+    y="440"
+    text-anchor="middle"
+    font-size="28"
+    fill="rgba(245,246,255,0.74)"
+    font-family="Arial, Tahoma, sans-serif"
+    font-weight="700"
+  >
+    اللون: وردي
+  </text>
+  <text
+    x="600"
+    y="505"
+    text-anchor="middle"
+    font-size="18"
+    fill="rgba(245,246,255,0.55)"
+    font-family="Arial, Tahoma, sans-serif"
+  >
+    بدّلي هاد الصورة بالصور الحقيقية ديال المنتوج فـ assets/
+  </text>
+</svg>
