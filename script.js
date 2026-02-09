@@ -121,7 +121,6 @@
   };
 
   const renderHero = () => {
-    $("#kicker").textContent = config?.product?.kicker ?? "";
 
     const heroBullets = config?.product?.heroBullets;
     const subheadlineEl = $("#subheadline");
@@ -167,24 +166,55 @@
 
   };
 
-  const renderBenefits = () => {
+  const renderBenefitsHow = () => {
     $("#benefitsTitle").textContent = config?.sections?.benefitsTitle ?? "";
-    const grid = $("#benefitsGrid");
+    $("#howTitle").textContent = config?.sections?.howTitle ?? "";
+    const grid = $("#benefitsHowGrid");
+    if (!grid) return;
     grid.innerHTML = "";
-    for (const benefit of config?.sections?.benefits ?? []) {
-      const card = document.createElement("div");
-      card.className = "card";
-      const icon = document.createElement("div");
-      icon.className = "card__icon";
-      icon.innerHTML = iconSvg(benefit.icon);
-      const title = document.createElement("h3");
-      title.className = "card__title";
-      title.textContent = benefit.title ?? "";
-      const text = document.createElement("p");
-      text.className = "card__text";
-      text.textContent = benefit.text ?? "";
-      card.append(icon, title, text);
-      grid.append(card);
+    const benefits = config?.sections?.benefits ?? [];
+    const steps = config?.sections?.howSteps ?? [];
+    const count = Math.max(benefits.length, steps.length);
+    for (let i = 0; i < count; i++) {
+      const row = document.createElement("div");
+      row.className = "benefits-how-row";
+      const benefit = benefits[i];
+      const step = steps[i];
+      if (benefit) {
+        const card = document.createElement("div");
+        card.className = "card card--icon-left";
+        const icon = document.createElement("div");
+        icon.className = "card__icon";
+        icon.innerHTML = iconSvg(benefit.icon);
+        const body = document.createElement("div");
+        const title = document.createElement("h3");
+        title.className = "card__title";
+        title.textContent = benefit.title ?? "";
+        const text = document.createElement("p");
+        text.className = "card__text";
+        text.textContent = benefit.text ?? "";
+        body.append(title, text);
+        card.append(icon, body);
+        row.append(card);
+      }
+      if (step) {
+        const li = document.createElement("div");
+        li.className = "step";
+        const num = document.createElement("div");
+        num.className = "step__num";
+        num.textContent = String(i + 1);
+        const body = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "step__title";
+        title.textContent = step.title ?? "";
+        const text = document.createElement("p");
+        text.className = "step__text";
+        text.textContent = step.text ?? "";
+        body.append(title, text);
+        li.append(num, body);
+        row.append(li);
+      }
+      grid.append(row);
     }
   };
 
@@ -266,53 +296,42 @@
     }
   };
 
-  const renderHow = () => {
-    $("#howTitle").textContent = config?.sections?.howTitle ?? "";
-    const list = $("#howSteps");
-    list.innerHTML = "";
-    const steps = config?.sections?.howSteps ?? [];
-    steps.forEach((step, idx) => {
-      const li = document.createElement("li");
-      li.className = "step";
-      const num = document.createElement("div");
-      num.className = "step__num";
-      num.textContent = String(idx + 1);
-      const body = document.createElement("div");
-      const title = document.createElement("div");
-      title.className = "step__title";
-      title.textContent = step.title ?? "";
-      const text = document.createElement("p");
-      text.className = "step__text";
-      text.textContent = step.text ?? "";
-      body.append(title, text);
-      li.append(num, body);
-      list.append(li);
-    });
-  };
-
   const renderGuarantee = () => {
     $("#guaranteeTitle").textContent = config?.sections?.guaranteeTitle ?? "";
     $("#guaranteeText").textContent = config?.sections?.guaranteeText ?? "";
   };
 
+  const renderTestimonialCard = (t) => {
+    const card = document.createElement("div");
+    card.className = "card testimonial";
+    const stars = document.createElement("div");
+    stars.className = "stars";
+    stars.textContent = "★".repeat(Math.max(1, Math.min(5, t.stars ?? 5)));
+    const name = document.createElement("div");
+    name.className = "testimonial__name";
+    name.textContent = t.name ?? "";
+    const text = document.createElement("p");
+    text.className = "testimonial__text";
+    text.textContent = t.text ?? "";
+    card.append(stars, name, text);
+    return card;
+  };
+
   const renderTestimonials = () => {
     $("#testimonialsTitle").textContent = config?.sections?.testimonialsTitle ?? "";
     const grid = $("#testimonialsGrid");
-    grid.innerHTML = "";
-    for (const t of config?.sections?.testimonials ?? []) {
-      const card = document.createElement("div");
-      card.className = "card testimonial";
-      const stars = document.createElement("div");
-      stars.className = "stars";
-      stars.textContent = "★".repeat(Math.max(1, Math.min(5, t.stars ?? 5)));
-      const name = document.createElement("div");
-      name.className = "testimonial__name";
-      name.textContent = t.name ?? "";
-      const text = document.createElement("p");
-      text.className = "testimonial__text";
-      text.textContent = t.text ?? "";
-      card.append(stars, name, text);
-      grid.append(card);
+    if (grid) {
+      grid.innerHTML = "";
+      for (const t of config?.sections?.testimonials ?? []) {
+        grid.append(renderTestimonialCard(t));
+      }
+    }
+    const gridRight = $("#testimonialsGridRight");
+    if (gridRight) {
+      gridRight.innerHTML = "";
+      for (const t of config?.sections?.testimonialsRight ?? []) {
+        gridRight.append(renderTestimonialCard(t));
+      }
     }
   };
 
@@ -348,8 +367,10 @@
   };
 
   const renderFaq = () => {
-    $("#faqTitle").textContent = config?.sections?.faqTitle ?? "";
+    const titleEl = $("#faqTitle");
     const mount = $("#faq");
+    if (!titleEl || !mount) return;
+    titleEl.textContent = config?.sections?.faqTitle ?? "";
     mount.innerHTML = "";
     (config?.sections?.faq ?? []).forEach((item, idx) => {
       const d = document.createElement("details");
@@ -888,10 +909,9 @@
   applyBrandColors();
   renderTrustBar();
   renderHero();
-  renderBenefits();
+  renderBenefitsHow();
   renderColorSwatches();
   renderProductDetails();
-  renderHow();
   renderGuarantee();
   renderTestimonials();
   renderFaq();

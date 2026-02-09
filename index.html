@@ -49,13 +49,28 @@
               </div>
 
               <div class="hero__media-extra">
-                <div class="kicker" id="kicker"></div>
                 <p class="hero__subtitle" id="subheadline"></p>
                 <ul class="hero__bullets" id="heroBullets" aria-label="Points clés"></ul>
                 <div class="hero__cta">
                   <a class="btn btn--primary" href="#order" id="ctaPrimary"></a>
                   <button class="btn btn--whatsapp" type="button" id="ctaWhatsApp"></button>
                 </div>
+              </div>
+
+              <div class="summary hero__summary">
+              <div class="summary__top">
+                <img class="summary__img" id="summaryImage" src="assets/pants-noir.png" alt="" width="1024" height="1536" loading="lazy" decoding="async" />
+                <div>
+                  <div class="summary__name" id="summaryName"></div>
+                  <div class="summary__meta" id="summaryMeta"></div>
+                </div>
+              </div>
+              <div class="summary__line"><span data-i18n="packLabel">Pack</span><span id="summaryPack"></span></div>
+              <div class="summary__line" id="summaryColorLine"><span data-i18n="fieldColor">Couleur</span><span id="summaryColor"></span></div>
+              <div class="summary__line" id="summarySizeLine"><span data-i18n="fieldSize">Taille</span><span id="summarySize"></span></div>
+              <div class="summary__line"><span data-i18n="fieldPrice">Prix</span><span id="summaryPrice"></span></div>
+              <div class="summary__line summary__line--total"><span data-i18n="total">Total</span><span id="summaryTotal"></span></div>
+              <div class="summary__badges" id="summaryBadges"></div>
               </div>
             </div>
           </div>
@@ -126,20 +141,16 @@
                 </div>
                 <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
               </form>
-              <div class="summary hero__summary">
-                <div class="summary__top">
-                  <img class="summary__img" id="summaryImage" src="assets/pants-noir.png" alt="" width="1024" height="1536" loading="lazy" decoding="async" />
-                  <div>
-                    <div class="summary__name" id="summaryName"></div>
-                    <div class="summary__meta" id="summaryMeta"></div>
-                  </div>
+
+              <div class="guarantee guarantee--in-card">
+                <div class="guarantee__badge" aria-hidden="true">
+                  <span>100%</span>
+                  <small>Garantie</small>
                 </div>
-                <div class="summary__line"><span data-i18n="packLabel">Pack</span><span id="summaryPack"></span></div>
-                <div class="summary__line" id="summaryColorLine"><span data-i18n="fieldColor">Couleur</span><span id="summaryColor"></span></div>
-                <div class="summary__line" id="summarySizeLine"><span data-i18n="fieldSize">Taille</span><span id="summarySize"></span></div>
-                <div class="summary__line"><span data-i18n="fieldPrice">Prix</span><span id="summaryPrice"></span></div>
-                <div class="summary__line summary__line--total"><span data-i18n="total">Total</span><span id="summaryTotal"></span></div>
-                <div class="summary__badges" id="summaryBadges"></div>
+                <div class="guarantee__copy">
+                  <h2 class="section__title" id="guaranteeTitle"></h2>
+                  <p class="muted" id="guaranteeText"></p>
+                </div>
               </div>
             </div>
           </div>
@@ -153,38 +164,22 @@
       </section>
 
       <div class="sections-puzzle container">
-        <section class="section section--benefits puzzle-col puzzle-col--left">
-          <h2 class="section__title" id="benefitsTitle"></h2>
-          <div class="grid grid--benefits" id="benefitsGrid"></div>
+        <section class="section section--benefits-how section--benefits-how-full">
+          <div class="benefits-how-titles">
+            <h2 class="section__title" id="benefitsTitle"></h2>
+            <h2 class="section__title" id="howTitle"></h2>
+          </div>
+          <div class="benefits-how-grid" id="benefitsHowGrid"></div>
         </section>
 
-        <section class="section section--how puzzle-col puzzle-col--right">
-          <h2 class="section__title" id="howTitle"></h2>
-          <ol class="steps" id="howSteps"></ol>
-        </section>
-
-        <section class="section section--alt section--guarantee puzzle-col puzzle-col--left">
-          <div class="guarantee">
-            <div class="guarantee__badge" aria-hidden="true">
-              <span>100%</span>
-              <small>Garantie</small>
-            </div>
-            <div class="guarantee__copy">
-              <h2 class="section__title" id="guaranteeTitle"></h2>
-              <p class="muted" id="guaranteeText"></p>
-            </div>
+        <section class="section section--testimonials section--testimonials-full">
+          <h2 class="section__title" id="testimonialsTitle"></h2>
+          <div class="testimonials-two-col">
+            <div class="grid grid--testimonials" id="testimonialsGrid"></div>
+            <div class="grid grid--testimonials" id="testimonialsGridRight"></div>
           </div>
         </section>
 
-        <section class="section section--testimonials puzzle-col puzzle-col--right">
-          <h2 class="section__title" id="testimonialsTitle"></h2>
-          <div class="grid grid--testimonials" id="testimonialsGrid"></div>
-        </section>
-
-        <section class="section section--alt section--faq puzzle-col puzzle-col--left">
-          <h2 class="section__title" id="faqTitle"></h2>
-          <div class="faq" id="faq"></div>
-        </section>
       </div>
 
     </main>

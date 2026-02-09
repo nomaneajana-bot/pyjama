@@ -103,6 +103,23 @@ window.LANDING_CONFIG = {
         text: "Livraison rapide, service au top. Je reprends une autre couleur sans hésiter.",
       },
     ],
+    testimonialsRight: [
+      {
+        name: "Laila — Rabat",
+        stars: 5,
+        text: "Parfait pour le bureau. Léger, confortable, et la livraison était ultra-rapide.",
+      },
+      {
+        name: "Karim — Fès",
+        stars: 5,
+        text: "Ma mère en voulait un, elle l’a reçu en 48 h. Elle est ravie, merci !",
+      },
+      {
+        name: "Yasmine — Agadir",
+        stars: 5,
+        text: "Qualité top, coupe impeccable. Je recommande à toutes.",
+      },
+    ],
     countdownLabel: "Plus que",
     faqTitle: "Questions fréquentes",
     faq: [

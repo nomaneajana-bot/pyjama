@@ -671,12 +671,39 @@ a {
   display: block;
 }
 
+.testimonials-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.benefits-how-titles {
+  display: block;
+  margin-top: 24px;
+  margin-bottom: 14px;
+}
+
+.benefits-how-titles .section__title:last-child {
+  margin-top: 20px;
+}
+
+.benefits-how-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.benefits-how-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
 @media (min-width: 768px) {
   .sections-puzzle {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 24px;
-    align-items: start;
+    align-items: stretch;
   }
 
   .puzzle-col--left {
@@ -692,8 +719,57 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .sections-puzzle .grid--benefits,
+  .sections-puzzle .steps {
+    gap: 14px;
+  }
+
   .sections-puzzle .faq {
     grid-template-columns: 1fr;
+  }
+
+  .section--testimonials-full,
+  .section--benefits-how-full {
+    grid-column: 1 / -1;
+  }
+
+  .benefits-how-titles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+    margin-bottom: 14px;
+    align-items: baseline;
+  }
+
+  .benefits-how-titles .section__title {
+    grid-column: auto;
+  }
+
+  .benefits-how-titles .section__title:first-child {
+    text-align: left;
+  }
+
+  .benefits-how-titles .section__title:last-child {
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .benefits-how-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .benefits-how-row .card,
+  .benefits-how-row .step {
+    min-height: 145px;
+    align-items: center;
+  }
+
+  .testimonials-two-col {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
   }
 }
 
@@ -703,6 +779,21 @@ a {
   background: var(--surface);
   padding: 14px;
   box-shadow: var(--shadow-soft);
+}
+
+.sections-puzzle .grid--benefits .card {
+  min-height: 145px;
+}
+
+.card--icon-left {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.card--icon-left .card__icon {
+  margin-bottom: 0;
 }
 
 .card__icon {
@@ -832,7 +923,7 @@ a {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .step {
@@ -844,6 +935,8 @@ a {
   border: 1px solid var(--border);
   background: var(--surface);
   padding: 14px;
+  box-shadow: var(--shadow-soft);
+  min-height: 145px;
 }
 
 .step__num {
@@ -907,6 +1000,41 @@ a {
   color: #6f7278;
   font-size: 0.72rem;
   font-weight: 700;
+}
+
+.guarantee--in-card {
+  margin-top: 18px;
+  grid-template-columns: auto 1fr;
+  justify-items: start;
+  text-align: left;
+}
+
+.guarantee--in-card .guarantee__badge {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #fff8f9 0%, #fff 100%);
+  border: 1px solid #e8d0d7;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.guarantee--in-card .guarantee__badge span {
+  font-size: 0.9rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.guarantee--in-card .guarantee__badge small {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-top: 1px;
 }
 
 .muted {
@@ -1558,16 +1686,38 @@ a {
   }
 
   .hero__grid {
-    grid-template-columns: 0.95fr 1.05fr;
+    grid-template-columns: 1fr 1fr;
     gap: 28px;
+    align-items: stretch;
   }
 
   .hero__media {
     grid-column: 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__media .product-card {
+    flex: 1;
+    min-height: 0;
   }
 
   .hero__copy {
     grid-column: 2;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__card .hero__order {
+    flex: 1;
   }
 
   .section:not(#order) .container {
@@ -1600,7 +1750,7 @@ a {
 
   .section .steps {
     grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .section .guarantee {
