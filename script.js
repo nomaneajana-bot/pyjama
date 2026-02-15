@@ -112,12 +112,21 @@
     const mount = $("#trustItems");
     if (!mount) return;
     mount.innerHTML = "";
+
+    const track = document.createElement("div");
+    track.className = "topbar__marquee";
+
     for (const item of config?.trustBar ?? []) {
       const el = document.createElement("div");
       el.className = "trust";
       el.innerHTML = `${iconSvg(item.icon)}<span>${escapeText(item.text)}</span>`;
-      mount.append(el);
+      track.append(el);
     }
+
+    const trackClone = track.cloneNode(true);
+    trackClone.querySelectorAll(".trust").forEach((t) => t.classList.add("topbar__marquee-dup"));
+    track.append(...trackClone.childNodes);
+    mount.append(track);
   };
 
   const renderHero = () => {
@@ -471,13 +480,13 @@
       fieldId: "#colorField",
       name: "color",
       options: variantOptions.colors,
-      placeholder: "Choisir la couleur",
+      placeholder: t("placeholderColor", "Choisir la couleur"),
     });
     renderVariantSelect({
       fieldId: "#sizeField",
       name: "size",
       options: variantOptions.sizes,
-      placeholder: "Choisir la taille",
+      placeholder: t("placeholderSize", "Choisir la taille"),
     });
 
     const color = getOrderFieldValue("color");
@@ -588,6 +597,7 @@
         preview: true,
         color: getOrderFieldValue("color"),
         size: getOrderFieldValue("size"),
+        city: getOrderFieldValue("city"),
       });
       if (url) whatsappFloat.href = url;
     }
@@ -609,30 +619,49 @@
 
     const price = typeof pack?.price === "number" ? formatMoney(pack.price) : "";
     $("#summaryPrice").textContent = price;
-    $("#summaryTotal").textContent = price;
+
+    const city = getOrderFieldValue("city");
+    const delivery = typeof window.SENDIT_LOOKUP === "function" ? window.SENDIT_LOOKUP(city) : null;
+    const deliveryLine = $("#summaryDeliveryLine");
+    const summaryDelivery = $("#summaryDelivery");
+    const summaryTotal = $("#summaryTotal");
+    const productPrice = typeof pack?.price === "number" ? pack.price : 0;
+    if (delivery && city) {
+      const deliveryFee = delivery.price;
+      const deliveryStr = `${formatMoney(deliveryFee)} • ${delivery.delais}`;
+      if (summaryDelivery) summaryDelivery.textContent = deliveryStr;
+      const total = productPrice + deliveryFee;
+      if (summaryTotal) summaryTotal.textContent = formatMoney(total);
+    } else {
+      if (summaryDelivery) summaryDelivery.textContent = t("placeholderCity", "Choisir la ville");
+      if (summaryTotal) summaryTotal.textContent = price;
+    }
   };
 
   const updateSticky = () => {
     const pack = getSelectedPack();
-    const price = typeof pack?.price === "number" ? formatMoney(pack.price) : "";
+    const productPrice = typeof pack?.price === "number" ? pack.price : 0;
+    const city = getOrderFieldValue("city");
+    const delivery = city && typeof window.SENDIT_LOOKUP === "function" ? window.SENDIT_LOOKUP(city) : null;
+    const deliveryFee = delivery?.price ?? 0;
+    const total = productPrice + deliveryFee;
+    const price = total > 0 ? formatMoney(total) : "";
     $("#stickyPack").textContent = pack?.title ?? "";
     $("#stickyAmount").textContent = price;
   };
 
   const bindActions = () => {
-    const sticky = $("#stickyBar");
-    const orderEl = $("#order");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const isVisible = entries.some((e) => e.isIntersecting);
-        sticky.classList.toggle("sticky--show", !isVisible);
-      },
-      { threshold: 0.1 },
-    );
-    if (orderEl) observer.observe(orderEl);
-
-    $("#stickyCta")?.addEventListener("click", () => trackEvent("cta_sticky_click"));
+    $("#stickyCta")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      trackEvent("cta_sticky_click");
+      const url = buildWhatsAppUrl({
+        preview: true,
+        color: getOrderFieldValue("color"),
+        size: getOrderFieldValue("size"),
+        city: getOrderFieldValue("city"),
+      });
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
+    });
 
     const waBtn = $("#ctaWhatsApp");
     if (waBtn) {
@@ -670,6 +699,47 @@
       },
       { once: true },
     );
+
+    const showDeliveryToast = (deliveryFee, totalAmount) => {
+      const toast = $("#deliveryToast");
+      if (!toast) return;
+      toast.textContent = `+${formatMoney(deliveryFee)} livraison • Total : ${formatMoney(totalAmount)}`;
+      toast.classList.add("toast--show");
+      clearTimeout(showDeliveryToast._timer);
+      showDeliveryToast._timer = setTimeout(() => {
+        toast.classList.remove("toast--show");
+      }, 3000);
+    };
+
+    const cityInput = $("#cityInput");
+    if (cityInput && typeof window.SENDIT_LOOKUP === "function") {
+      const updateDeliveryInfo = () => {
+        const city = String(cityInput?.value ?? "").trim();
+        const deliveryInfo = $("#deliveryInfo");
+        if (!deliveryInfo) return;
+        if (!city) {
+          deliveryInfo.textContent = "";
+          deliveryInfo.style.display = "none";
+          updateSummary();
+          updateSticky();
+          return;
+        }
+        const d = window.SENDIT_LOOKUP(city);
+        const pack = getSelectedPack();
+        const productPrice = typeof pack?.price === "number" ? pack.price : 0;
+        if (d) {
+          deliveryInfo.textContent = `Livraison : ${formatMoney(d.price)} • ${d.delais}`;
+          deliveryInfo.style.display = "";
+          showDeliveryToast(d.price, productPrice + d.price);
+        } else {
+          deliveryInfo.textContent = "";
+          deliveryInfo.style.display = "none";
+        }
+        updateSummary();
+        updateSticky();
+      };
+      cityInput.addEventListener("change", updateDeliveryInfo);
+    }
 
     const fieldMap = {
       name: "#orderForm [name='name']",
@@ -766,7 +836,12 @@
     if (!number || number.includes("000000")) return null;
 
     const selected = pack ?? getSelectedPack();
-    const total = typeof selected?.price === "number" ? formatMoney(selected.price) : "";
+    let productTotal = typeof selected?.price === "number" ? selected.price : 0;
+    const delivery = city && typeof window.SENDIT_LOOKUP === "function" ? window.SENDIT_LOOKUP(city) : null;
+    const deliveryFee = delivery?.price ?? 0;
+    const totalAmount = productTotal + deliveryFee;
+    const total = totalAmount > 0 ? formatMoney(totalAmount) : "";
+
     const productName = config?.product?.name ?? "";
 
     const lines = [];
@@ -775,7 +850,10 @@
     lines.push(`Pack : ${selected?.title ?? ""}`);
     if (color) lines.push(`Couleur : ${color}`);
     if (size) lines.push(`Taille : ${size}`);
-    if (total) lines.push(`Prix : ${total}`);
+    if (total) {
+      lines.push(`Prix : ${total}`);
+      if (deliveryFee > 0) lines.push(`(dont livraison : ${formatMoney(deliveryFee)} • ${delivery?.delais ?? ""})`);
+    }
 
     if (!preview) {
       lines.push("");
@@ -888,6 +966,15 @@
     });
   };
 
+  const initSenditDelivery = () => {
+    const select = $("#cityInput");
+    const cities = window.SENDIT_CITIES;
+    if (select && Array.isArray(cities)) {
+      const opts = cities.map((c) => `<option value="${escapeText(c)}">${escapeText(c)}</option>`).join("");
+      select.innerHTML = `<option value="" disabled selected>${escapeText(t("placeholderCity", "Choisir la ville"))}</option>${opts}`;
+    }
+  };
+
   const initFormLabels = () => {
     $$("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
@@ -908,6 +995,7 @@
   renderTestimonials();
   renderFaq();
   renderOrder();
+  initSenditDelivery();
   initFormIcons();
   initFormLabels();
   renderFooter();

@@ -9,14 +9,15 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Landing Page" />
     <meta property="og:description" content="Landing Page" />
-    <meta property="og:image" content="assets/pants-noir.png" />
+    <meta property="og:image" content="assets/ChatGPT_Image_Feb_15__2026__09_54_45_PM-b1b6ca6c-5d8b-4e22-b00a-2f5bb64301f5.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <title>Landing Page</title>
   </head>
   <body>
-    <a class="skip" href="#order">Aller au formulaire</a>
+    <a class="skip" href="#order" data-i18n="skipToForm">Aller au formulaire</a>
+    <div id="deliveryToast" class="toast" role="status" aria-live="polite"></div>
 
     <header class="topbar" id="topbar">
       <div class="container">
@@ -32,7 +33,7 @@
               <img
                 class="product-card__img"
                 id="heroImage"
-                src="assets/pants-noir.png"
+                src="assets/ChatGPT_Image_Feb_15__2026__09_54_45_PM-b1b6ca6c-5d8b-4e22-b00a-2f5bb64301f5.png"
                 alt=""
                 width="1024"
                 height="1536"
@@ -55,7 +56,7 @@
 
               <div class="summary hero__summary">
               <div class="summary__top">
-                <img class="summary__img" id="summaryImage" src="assets/pants-noir.png" alt="" width="1024" height="1536" loading="lazy" decoding="async" />
+                <img class="summary__img" id="summaryImage" src="assets/ChatGPT_Image_Feb_15__2026__09_54_45_PM-b1b6ca6c-5d8b-4e22-b00a-2f5bb64301f5.png" alt="" width="1024" height="1536" loading="lazy" decoding="async" />
                 <div>
                   <div class="summary__name" id="summaryName"></div>
                   <div class="summary__meta" id="summaryMeta"></div>
@@ -65,14 +66,15 @@
               <div class="summary__line" id="summaryColorLine"><span data-i18n="fieldColor">Couleur</span><span id="summaryColor"></span></div>
               <div class="summary__line" id="summarySizeLine"><span data-i18n="fieldSize">Taille</span><span id="summarySize"></span></div>
               <div class="summary__line"><span data-i18n="fieldPrice">Prix</span><span id="summaryPrice"></span></div>
-              <div class="summary__line summary__line--total"><span data-i18n="total">Total</span><span id="summaryTotal"></span></div>
+              <div class="summary__line" id="summaryDeliveryLine"><span data-i18n="deliveryLabel">Frais de livraison</span><span id="summaryDelivery"></span></div>
+              <div class="summary__line summary__line--total"><span data-i18n="totalLabel">Total à payer</span><span id="summaryTotal"></span></div>
               <div class="summary__badges" id="summaryBadges"></div>
               <div class="hero__cta">
                 <button class="btn btn--whatsapp" type="button" id="ctaWhatsApp"></button>
               </div>
-              <div class="product-card__delivery-badge">
+              <div class="product-card__delivery-badge" id="deliveryBadge">
                 <span class="product-card__delivery-badge-icon" aria-hidden="true">✓</span>
-                Livraison gratuite
+                <a href="https://www.sendit.ma/tarifs/" target="_blank" rel="noopener" class="product-card__delivery-link">Tarifs Sendit</a>
               </div>
               </div>
             </div>
@@ -127,8 +129,11 @@
                   <span class="field__label" data-i18n="fieldCity">Ville</span>
                   <div class="field__input-row">
                     <span class="field__icon-wrap"></span>
-                    <input class="field__input" name="city" autocomplete="address-level2" inputmode="text" required placeholder="Ex: Casablanca" />
+                    <select class="field__input" name="city" id="cityInput" required>
+                      <option value="" disabled selected>Choisir la ville</option>
+                    </select>
                   </div>
+                  <div class="delivery-info muted" id="deliveryInfo" role="status" aria-live="polite"></div>
                 </label>
                 <label class="field field--with-icon" data-icon="location">
                   <span class="field__label" data-i18n="fieldAddress">Adresse</span>
@@ -140,7 +145,7 @@
                 <div class="form__fineprint" id="fineprint"></div>
                 <div class="form__actions">
                   <button class="btn btn--primary btn--block" type="submit" id="submitBtn" data-i18n="submitBtn">Valider ma commande</button>
-                  <button class="btn btn--ghost btn--block" type="button" id="callBtn">Être rappelé(e)</button>
+                  <button class="btn btn--ghost btn--block" type="button" id="callBtn" data-i18n="callBtn">Être rappelé(e)</button>
                 </div>
                 <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
               </form>
@@ -193,9 +198,9 @@
           <div class="footer__brand" id="footerBrand"></div>
         </div>
         <div class="footer__links">
-          <a href="#order">Commande</a>
-          <a href="#topbar">Haut de page</a>
-          <button type="button" class="linklike" id="openPolicy">Politique de confidentialité</button>
+          <a href="#order" data-i18n="linkOrder">Commande</a>
+          <a href="#topbar" data-i18n="linkTop">Haut de page</a>
+          <button type="button" class="linklike" id="openPolicy" data-i18n="linkPolicy">Politique de confidentialité</button>
         </div>
       </div>
       <div class="container footer__legal" id="legal"></div>
@@ -214,15 +219,15 @@
           <span class="sticky__pack" id="stickyPack"></span>
           <span class="sticky__amount" id="stickyAmount"></span>
         </div>
-        <a class="btn btn--primary" href="#order" id="stickyCta"></a>
+        <a class="btn btn--primary" href="#" id="stickyCta" role="button"></a>
       </div>
     </div>
 
     <dialog class="modal" id="policyModal" aria-label="Politique de confidentialité">
       <div class="modal__card">
         <div class="modal__head">
-          <h3>Politique de confidentialité</h3>
-          <button class="icon-btn" type="button" id="closePolicy" aria-label="Fermer">
+          <h3 data-i18n="policyTitle">Politique de confidentialité</h3>
+          <button class="icon-btn" type="button" id="closePolicy" aria-label="Fermer" data-i18n="closeLabel">
             ✕
           </button>
         </div>
@@ -231,6 +236,7 @@
     </dialog>
 
     <script src="config.js"></script>
+    <script src="sendit-delivery.js"></script>
     <script src="script.js" defer></script>
   </body>
 </html>
